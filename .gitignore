@@ -1,0 +1,32 @@
+# Environment files
+.env
+.env.*
+!.env.example
+deploy/.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+*.p12
+*.jks
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Backend
+target/
+*.class
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1 @@
+ALTER TABLE face_record ADD COLUMN image_base64 MEDIUMTEXT NULL AFTER name;

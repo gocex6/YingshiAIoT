@@ -1,0 +1,13 @@
+CREATE TABLE ezviz_token_cache (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    token_type VARCHAR(32) NOT NULL DEFAULT 'ACCESS_TOKEN',
+    access_token VARCHAR(2048) NOT NULL,
+    expire_time DATETIME NOT NULL,
+    refreshed_at DATETIME NOT NULL,
+    status VARCHAR(24) NOT NULL DEFAULT 'ACTIVE',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at DATETIME,
+    CONSTRAINT uk_ezviz_token_type UNIQUE (token_type),
+    CONSTRAINT ck_ezviz_token_status CHECK (status IN ('ACTIVE', 'EXPIRED', 'DISABLED'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
